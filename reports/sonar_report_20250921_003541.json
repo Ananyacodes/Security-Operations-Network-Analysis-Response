@@ -1,0 +1,32 @@
+{
+  "metadata": {
+    "generated_at": "2025-09-21T00:35:41.082216",
+    "sonar_version": "0.1.0",
+    "report_format": "json"
+  },
+  "analysis_results": {
+    "steganography": {
+      "file_path": "test_sample.txt",
+      "file_type": "unknown",
+      "file_size": 493,
+      "md5_hash": "34c37d9df0f676f734aca1be7e9da793",
+      "suspicious_indicators": [],
+      "confidence_score": 0.0,
+      "analysis_methods": [
+        "entropy_analysis",
+        "pattern_detection"
+      ]
+    },
+    "deepfake": {
+      "file_path": "test_sample.txt",
+      "file_type": "unsupported",
+      "file_size": 493,
+      "md5_hash": "34c37d9df0f676f734aca1be7e9da793",
+      "deepfake_probability": 0.0,
+      "manipulation_indicators": [],
+      "model_predictions": {},
+      "analysis_metadata": {},
+      "error": "Unsupported file type: unsupported"
+    }
+  }
+}

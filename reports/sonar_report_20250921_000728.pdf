@@ -1,0 +1,232 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SONAR Forensic Analysis Report</title>
+    <style>
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #007acc;
+        }
+        
+        h1 {
+            color: #007acc;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .timestamp {
+            color: #666;
+            font-style: italic;
+        }
+        
+        .section {
+            margin: 30px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background-color: #fafafa;
+        }
+        
+        .section h2 {
+            color: #007acc;
+            border-bottom: 2px solid #007acc;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .metric {
+            display: inline-block;
+            margin: 10px;
+            padding: 15px;
+            background-color: white;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            min-width: 150px;
+            text-align: center;
+        }
+        
+        .metric-label {
+            font-weight: bold;
+            color: #555;
+        }
+        
+        .metric-value {
+            font-size: 1.5em;
+            color: #007acc;
+            font-weight: bold;
+        }
+        
+        .risk-high {
+            color: #d32f2f;
+            background-color: #ffebee;
+        }
+        
+        .risk-medium {
+            color: #f57c00;
+            background-color: #fff3e0;
+        }
+        
+        .risk-low {
+            color: #388e3c;
+            background-color: #e8f5e8;
+        }
+        
+        .indicators {
+            list-style-type: none;
+        }
+        
+        .indicators li {
+            padding: 5px 10px;
+            margin: 5px 0;
+            background-color: #fff3cd;
+            border: 1px solid #ffeeba;
+            border-radius: 4px;
+        }
+        
+        .technical-details {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        
+        .code {
+            font-family: 'Courier New', monospace;
+            background-color: #f4f4f4;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            color: #666;
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔍 SONAR Forensic Analysis Report</h1>
+            <p class="timestamp">Generated: 2025-09-21 00:07:28</p>
+        </header>
+        
+        <main>
+            
+        <section class="section">
+            <h2>📊 Executive Summary</h2>
+            <div class="metrics">
+                <div class="metric risk-low">
+                    <div class="metric-label">Overall Risk</div>
+                    <div class="metric-value">LOW</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">Steganography Confidence</div>
+                    <div class="metric-value">0.0%</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">Deepfake Probability</div>
+                    <div class="metric-value">0.0%</div>
+                </div>
+            </div>
+        </section>
+        
+            
+        <section class="section">
+            <h2>🕵️ Steganography Analysis</h2>
+            <div class="technical-details">
+                <p><strong>File:</strong> <span class="code">test_sample.txt</span></p>
+                <p><strong>Confidence Score:</strong> 0.0%</p>
+                <p><strong>Analysis Methods:</strong> <span class='code'>entropy_analysis</span>, <span class='code'>pattern_detection</span></p>
+                
+                <h3>Suspicious Indicators</h3>
+                <p>No suspicious indicators detected.</p>
+            </div>
+        </section>
+        
+            
+        <section class="section">
+            <h2>🎭 Deepfake Analysis</h2>
+            <div class="technical-details">
+                <p><strong>File:</strong> <span class="code">test_sample.txt</span></p>
+                <p><strong>Deepfake Probability:</strong> 0.0%</p>
+                
+                <h3>Model Predictions</h3>
+                <p>No model predictions available.</p>
+                
+                <h3>Manipulation Indicators</h3>
+                <p>No manipulation indicators detected.</p>
+            </div>
+        </section>
+        
+            
+        <section class="section">
+            <h2>🔧 Technical Details</h2>
+            <details>
+                <summary>Raw Analysis Data (JSON)</summary>
+                <pre class="technical-details"><code>{
+  &quot;steganography&quot;: {
+    &quot;file_path&quot;: &quot;test_sample.txt&quot;,
+    &quot;file_type&quot;: &quot;unknown&quot;,
+    &quot;file_size&quot;: 493,
+    &quot;md5_hash&quot;: &quot;34c37d9df0f676f734aca1be7e9da793&quot;,
+    &quot;suspicious_indicators&quot;: [],
+    &quot;confidence_score&quot;: 0.0,
+    &quot;analysis_methods&quot;: [
+      &quot;entropy_analysis&quot;,
+      &quot;pattern_detection&quot;
+    ]
+  },
+  &quot;deepfake&quot;: {
+    &quot;file_path&quot;: &quot;test_sample.txt&quot;,
+    &quot;file_type&quot;: &quot;unsupported&quot;,
+    &quot;file_size&quot;: 493,
+    &quot;md5_hash&quot;: &quot;34c37d9df0f676f734aca1be7e9da793&quot;,
+    &quot;deepfake_probability&quot;: 0.0,
+    &quot;manipulation_indicators&quot;: [],
+    &quot;model_predictions&quot;: {},
+    &quot;analysis_metadata&quot;: {},
+    &quot;error&quot;: &quot;Unsupported file type: unsupported&quot;
+  }
+}</code></pre>
+            </details>
+        </section>
+        
+        </main>
+        
+        <footer>
+            <p>SONAR Digital Forensics Toolkit v0.1.0</p>
+        </footer>
+    </div>
+</body>
+</html>

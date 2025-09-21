@@ -1,0 +1,22 @@
+{
+  "metadata": {
+    "generated_at": "2025-09-21T00:36:06.994149",
+    "sonar_version": "0.1.0",
+    "report_format": "json"
+  },
+  "analysis_results": {
+    "steganography": {
+      "file_path": "test_image.png",
+      "file_type": "image",
+      "file_size": 1008,
+      "md5_hash": "533b94167098a7c6508ac085b2e9b730",
+      "suspicious_indicators": [],
+      "confidence_score": 0.0,
+      "analysis_methods": [
+        "lsb_analysis",
+        "metadata_check",
+        "histogram_analysis"
+      ]
+    }
+  }
+}

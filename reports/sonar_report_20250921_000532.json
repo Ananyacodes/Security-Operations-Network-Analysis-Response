@@ -1,0 +1,46 @@
+{
+  "metadata": {
+    "generated_at": "2025-09-21T00:05:32.017106",
+    "sonar_version": "0.1.0",
+    "report_format": "json"
+  },
+  "analysis_results": {
+    "deepfake": {
+      "file_path": "test_image.png",
+      "file_type": "image",
+      "file_size": 1008,
+      "md5_hash": "533b94167098a7c6508ac085b2e9b730",
+      "deepfake_probability": 0.15,
+      "manipulation_indicators": [
+        "unusually_small_file_size"
+      ],
+      "model_predictions": {
+        "face_x_ray": {
+          "probability": 0.15,
+          "confidence": 0.8,
+          "face_regions_detected": 1
+        },
+        "capsule_forensics": {
+          "probability": 0.12,
+          "confidence": 0.75,
+          "temporal_inconsistencies": 0
+        },
+        "dfd_detection": {
+          "probability": 0.18,
+          "confidence": 0.82,
+          "artifacts_detected": [
+            "compression_artifacts"
+          ]
+        }
+      },
+      "analysis_metadata": {
+        "models_used": [
+          "face_x_ray",
+          "capsule_forensics",
+          "dfd_detection"
+        ],
+        "processing_time_ms": 0
+      }
+    }
+  }
+}

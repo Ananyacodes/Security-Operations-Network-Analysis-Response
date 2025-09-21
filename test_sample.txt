@@ -1,0 +1,14 @@
+This is a test file for SONAR analysis.
+It contains some sample text to demonstrate the digital forensics capabilities.
+We can analyze this file for metadata, entropy, and other forensic indicators.
+
+Some additional content to make the file more interesting:
+- Created on September 20, 2025
+- Purpose: SONAR demonstration
+- Content: Sample text for analysis
+
+This file will be used to test:
+1. Basic file analysis
+2. Metadata extraction
+3. Hash calculation
+4. Statistical analysis

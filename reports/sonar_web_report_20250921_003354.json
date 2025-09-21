@@ -1,0 +1,34 @@
+{
+  "metadata": {
+    "generated_at": "2025-09-21T00:33:54.670037",
+    "sonar_version": "0.1.0",
+    "report_format": "json",
+    "analysis_id": "1077e536-3004-4f3c-9985-71f9cf051f77",
+    "original_filename": "f.txt"
+  },
+  "analysis_results": {
+    "steganography": {
+      "file_path": "C:\\Users\\Ananya\\OneDrive\\SONAR\\sonar\\web\\..\\uploads\\20250921_003354_f.txt",
+      "file_type": "unknown",
+      "file_size": 744,
+      "md5_hash": "4f8258368b8cc80f29ebf4410aea2509",
+      "suspicious_indicators": [],
+      "confidence_score": 0.0,
+      "analysis_methods": [
+        "entropy_analysis",
+        "pattern_detection"
+      ]
+    },
+    "deepfake": {
+      "file_path": "C:\\Users\\Ananya\\OneDrive\\SONAR\\sonar\\web\\..\\uploads\\20250921_003354_f.txt",
+      "file_type": "unsupported",
+      "file_size": 744,
+      "md5_hash": "4f8258368b8cc80f29ebf4410aea2509",
+      "deepfake_probability": 0.0,
+      "manipulation_indicators": [],
+      "model_predictions": {},
+      "analysis_metadata": {},
+      "error": "Unsupported file type: unsupported"
+    }
+  }
+}

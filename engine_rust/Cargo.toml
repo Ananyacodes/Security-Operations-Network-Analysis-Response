@@ -1,0 +1,77 @@
+[package]
+name = "engine_rust"
+version = "0.1.0"
+edition = "2021"
+description = "SONAR Digital Forensics Engine - High-performance Rust library for digital forensics and security analysis"
+authors = ["SONAR Team"]
+license = "MIT"
+repository = "https://github.com/your-org/sonar"
+keywords = ["forensics", "security", "steganography", "cryptography", "malware-analysis"]
+categories = ["cryptography", "multimedia", "science"]
+
+[dependencies]
+# Cryptographic libraries
+sha2 = "0.10"
+md5 = "0.7"
+sha1 = "0.10"
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Error handling
+thiserror = "1.0"
+anyhow = "1.0"
+
+# Async runtime (for future async operations)
+tokio = { version = "1.0", features = ["full"], optional = true }
+
+# Image processing (for future enhancement)
+image = { version = "0.24", optional = true }
+
+# Audio processing (for future enhancement)  
+rodio = { version = "0.17", optional = true }
+
+# PDF processing (for future enhancement)
+pdf = { version = "0.8", optional = true }
+
+# Compression
+flate2 = "1.0"
+
+# Date/time handling
+chrono = { version = "0.4", features = ["serde"] }
+
+# Logging
+log = "0.4"
+
+# UUID generation
+uuid = { version = "1.0", features = ["v4"] }
+
+[features]
+default = ["crypto", "metadata", "dsp"]
+full = ["crypto", "metadata", "dsp", "sandbox", "async", "image-processing", "audio-processing"]
+crypto = []
+metadata = []
+dsp = []
+sandbox = []
+async = ["tokio"]
+image-processing = ["image"]
+audio-processing = ["rodio"]
+pdf-support = ["pdf"]
+
+[dev-dependencies]
+tempfile = "3.0"
+criterion = "0.5"
+
+[[bench]]
+name = "forensics_bench"
+harness = false
+
+[lib]
+name = "sonar_engine"
+crate-type = ["cdylib", "rlib"]ge]
+name = "engine_rust"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
