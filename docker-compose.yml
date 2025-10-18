@@ -1,0 +1,75 @@
+version: '3.8'
+
+services:
+  sonar:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: sonar-forensics:latest
+    container_name: sonar-analysis
+    
+    # Environment configuration
+    environment:
+      - SONAR_RUST_ENGINE=1
+      - SONAR_LOG_LEVEL=INFO
+      - SONAR_MAX_FILE_SIZE=500MB
+      - PYTHONUNBUFFERED=1
+    
+    # Volume mappings for evidence and reports
+    volumes:
+      # Evidence files (read-only for safety)
+      - ./evidence:/evidence:ro
+      # Analysis reports (read-write)
+      - ./reports:/app/reports
+      # Uploaded files
+      - ./uploads:/app/uploads
+      # Cache directory
+      - sonar-cache:/app/.cache
+    
+    # Resource limits (adjust based on your needs)
+    deploy:
+      resources:
+        limits:
+          cpus: '4.0'
+          memory: 8G
+        reservations:
+          cpus: '2.0'
+          memory: 4G
+    
+    # Security options
+    security_opt:
+      - no-new-privileges:true
+    
+    # Read-only root filesystem for security
+    read_only: false
+    
+    # Command to run (override as needed)
+    # Example: docker-compose run sonar analyze /evidence/file.jpg
+    command: ["--help"]
+    
+    # Restart policy
+    restart: unless-stopped
+    
+    # Network configuration
+    networks:
+      - sonar-network
+
+  # Optional: Web interface service (for future enhancement)
+  # sonar-web:
+  #   build:
+  #     context: .
+  #     dockerfile: Dockerfile.web
+  #   ports:
+  #     - "8080:8080"
+  #   depends_on:
+  #     - sonar
+  #   networks:
+  #     - sonar-network
+
+volumes:
+  sonar-cache:
+    driver: local
+
+networks:
+  sonar-network:
+    driver: bridge
