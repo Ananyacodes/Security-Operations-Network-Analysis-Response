@@ -104,36 +104,37 @@ class ReportGenerator:
         timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         
         html_template = f"""
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SONAR Forensic Analysis Report</title>
-    <style>
-        {self._get_css_styles()}
-    </style>
-</head>
-<body>
-    <div class="container">
-        <header>
-            <h1>🔍 SONAR Forensic Analysis Report</h1>
-            <p class="timestamp">Generated: {timestamp}</p>
-        </header>
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>SONAR Forensic Analysis Report</title>
+        <style>
+            {self._get_css_styles()}
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <header>
+                <h1>SONAR Forensic Analysis Report</h1>
+                <p class="timestamp">Generated: {timestamp}</p>
+            </header>
         
-        <main>
-            {self._generate_summary_section(results)}
-            {self._generate_steganography_section(results.get('steganography', {}))}
-            {self._generate_deepfake_section(results.get('deepfake', {}))}
-            {self._generate_technical_details_section(results)}
-        </main>
+            <main>
+                {self._generate_summary_section(results)}
+                {self._generate_steganography_section(results.get('steganography', {}))}
+                {self._generate_deepfake_section(results.get('deepfake', {}))}
+                {self._generate_network_section(results.get('network', {}))}
+                {self._generate_technical_details_section(results)}
+            </main>
         
-        <footer>
-            <p>SONAR Digital Forensics Toolkit v0.1.0</p>
-        </footer>
-    </div>
-</body>
-</html>
+            <footer>
+                <p>SONAR Digital Forensics Toolkit v0.1.0</p>
+            </footer>
+        </div>
+    </body>
+    </html>
 """
         return html_template
     
@@ -381,10 +382,103 @@ class ReportGenerator:
         
         return f"""
         <section class="section">
-            <h2>🔧 Technical Details</h2>
+                <h2>Technical Details</h2>
             <details>
                 <summary>Raw Analysis Data (JSON)</summary>
                 <pre class="technical-details"><code>{html.escape(json_data)}</code></pre>
             </details>
         </section>
         """
+    
+        def _generate_network_section(self, net_results: Dict[str, Any]) -> str:
+            """Generate network forensics section if data exists"""
+            if not net_results:
+                return ""
+
+            summary = net_results.get('summary', {})
+            flows = net_results.get('flows', [])
+            dns = net_results.get('dns', [])
+            http = net_results.get('http', [])
+            indicators = net_results.get('indicators', [])
+
+            # Build flows table (limit to first 20 for brevity)
+            rows = []
+            for f in flows[:20]:
+                rows.append(
+                    f"<tr><td>{html.escape(str(f.get('src', '')))}</td>"
+                    f"<td>{html.escape(str(f.get('sport', '')))}</td>"
+                    f"<td>{html.escape(str(f.get('dst', '')))}</td>"
+                    f"<td>{html.escape(str(f.get('dport', '')))}</td>"
+                    f"<td>{html.escape(str(f.get('proto', '')))}</td>"
+                    f"<td>{html.escape(str(f.get('packets', '')))}</td>"
+                    f"<td>{html.escape(str(f.get('bytes', '')))}</td></tr>"
+                )
+
+            ind_html = ""
+            if indicators:
+                ind_html = "<ul class='indicators'>" + "".join(
+                    f"<li>{html.escape(i)}</li>" for i in indicators
+                ) + "</ul>"
+
+            dns_html = ""
+            if dns:
+                dns_html = "<ul>" + "".join(
+                    f"<li>{html.escape(str(d.get('query')))} (rcode: {html.escape(str(d.get('rcode')))} )</li>" for d in dns[:20]
+                ) + "</ul>"
+
+            http_html = ""
+            if http:
+                http_html = "<ul>" + "".join(
+                    f"<li>{html.escape(str(h.get('method')))} {html.escape(str(h.get('host')))}{html.escape(str(h.get('uri')))}</li>" for h in http[:20]
+                ) + "</ul>"
+
+            return f"""
+            <section class="section">
+                <h2>Network Forensics</h2>
+                <div class="metrics">
+                    <div class="metric">
+                        <div class="metric-label">Packets</div>
+                        <div class="metric-value">{summary.get('packets', 0)}</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Flows</div>
+                        <div class="metric-value">{summary.get('flows', 0)}</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">DNS Queries</div>
+                        <div class="metric-value">{summary.get('dns_queries', 0)}</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">HTTP Messages</div>
+                        <div class="metric-value">{summary.get('http_messages', 0)}</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Engine</div>
+                        <div class="metric-value">{html.escape(str(summary.get('engine', '')))}</div>
+                    </div>
+                </div>
+
+                <h3>Suspicious Indicators</h3>
+                {ind_html if indicators else '<p>No indicators identified.</p>'}
+
+                <h3>Top Flows</h3>
+                <div class="technical-details">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Src</th><th>Src Port</th><th>Dst</th><th>Dst Port</th><th>Proto</th><th>Packets</th><th>Bytes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {''.join(rows)}
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Recent DNS</h3>
+                {dns_html if dns else '<p>No DNS traffic found.</p>'}
+
+                <h3>Recent HTTP</h3>
+                {http_html if http else '<p>No HTTP traffic found.</p>'}
+            </section>
+            """

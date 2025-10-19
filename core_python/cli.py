@@ -10,6 +10,7 @@ from pathlib import Path
 from .stego_detect import SteganographyDetector
 from .deepfake_check import DeepfakeDetector
 from .reporting import ReportGenerator
+from .network_forensics import NetworkForensics
 
 
 def create_parser():
@@ -32,9 +33,9 @@ def create_parser():
     
     parser.add_argument(
         "--mode",
-        choices=["stego", "deepfake", "full"],
+        choices=["stego", "deepfake", "network", "full"],
         default="full",
-        help="Analysis mode (default: full)"
+        help="Analysis mode: stego, deepfake, network, or full (default: full)"
     )
     
     parser.add_argument(
@@ -66,6 +67,7 @@ def main():
     stego_detector = SteganographyDetector()
     deepfake_detector = DeepfakeDetector()
     report_generator = ReportGenerator()
+    network_analyzer = NetworkForensics()
     
     results = {}
     
@@ -79,6 +81,12 @@ def main():
             if args.verbose:
                 print("Running deepfake detection...")
             results["deepfake"] = deepfake_detector.analyze(args.input_path)
+
+        if args.mode in ["network", "full"]:
+            if args.verbose:
+                print("Running network forensics...")
+            # Basic analysis; could be extended with filters in future
+            results["network"] = network_analyzer.analyze(args.input_path)
         
         # Generate report
         output_dir = args.output or Path("./reports")

@@ -69,6 +69,11 @@ setup(
             "sphinx-rtd-theme>=0.5.0",
             "sphinx-autodoc-typehints>=1.12.0",
         ],
+        "network": [
+            "pyshark>=0.4.0",
+            "dpkt>=1.9.0",
+            "scapy>=2.4.0",
+        ],
         "gpu": [
             "torch-audio>=0.9.0",
             "cupy>=9.0.0",
@@ -99,7 +104,6 @@ setup(
         "console_scripts": [
             "sonar=core_python.cli:main",
             "sonar-analyze=core_python.cli:main",
-            "sonar-web=web.app:main",
         ],
     },
     include_package_data=True,

@@ -44,10 +44,10 @@ torchvision>=0.10.0
 tensorflow>=2.6.0
 face-recognition>=1.3.0
 
-## Network Analysis
-scapy>=2.4.0
-pyshark>=0.4.0
-dpkt>=1.9.0
+## Network Analysis (optional; install with extras or individually)
+# scapy>=2.4.0
+# pyshark>=0.4.0
+# dpkt>=1.9.0
 
 ## Forensics Tools
 volatility3>=2.0.0

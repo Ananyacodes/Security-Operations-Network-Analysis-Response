@@ -1,4 +1,4 @@
-#  SONAR Quick Start Guide
+# SONAR Quick Start Guide
 
 Get started with SONAR in under 5 minutes!
 
@@ -14,11 +14,11 @@ Get started with SONAR in under 5 minutes!
 ## Installation Methods
 
 ### Method 1: Docker (Recommended)
+- [Wireshark Setup (Windows)](#wireshark-setup-windows)
 **Fastest and most reliable method - no dependency hassles!**
 
 ```bash
 # Clone the repository
-git clone https://github.com/Ananyacodes/Security-Operations-Network-Analysis-Response.git
 cd Security-Operations-Network-Analysis-Response/sonar
 
 # Build the Docker image
@@ -47,17 +47,50 @@ pip install -e .
 
 ---
 
+---
+
+## Wireshark Setup (Windows)
+
+Network forensics features use Wireshark’s TShark when available (best results), with a pure-Python fallback.
+
+1) Install Wireshark and TShark
+
+- Download the official installer from: https://www.wireshark.org/download.html
+- During setup, ensure “TShark” is selected and allow the installer to add Wireshark to PATH.
+- After installation, open a new PowerShell and verify:
+
+```powershell
+
 ### Method 3: From Source (Full Control)
 **For developers who want to modify the code**
+```
+
+2) Optional Python packages (fallbacks)
+
+- If TShark is not available, SONAR will try dpkt.
+- Install extras for network features:
+
+```powershell
 
 ```bash
+
 # 1. Clone repository
 git clone https://github.com/Ananyacodes/Security-Operations-Network-Analysis-Response.git
+```
+
+3) Analyze PCAP files
+
+```powershell
 cd Security-Operations-Network-Analysis-Response/sonar
 
 # 2. Create virtual environment
 python -m venv venv
 source venv/bin/activate  # Linux/Mac
+```
+
+Tips:
+- pyshark requires TShark. If pyshark isn’t installed or TShark is missing, SONAR falls back automatically.
+- The HTML report will include a Network Forensics section with flows, DNS, HTTP, and indicators.
 # or
 venv\Scripts\activate     # Windows
 
@@ -312,10 +345,10 @@ docker-compose run -e SONAR_LOG_LEVEL=DEBUG sonar analyze /evidence/file.jpg
 
 ## Next Steps
 
--  Read the full [README](README.md) for detailed documentation
--  Check the [examples directory](examples/) for code samples
--  Report issues on [GitHub Issues](https://github.com/Ananyacodes/Security-Operations-Network-Analysis-Response/issues)
--  Join discussions on [GitHub Discussions](https://github.com/Ananyacodes/Security-Operations-Network-Analysis-Response/discussions)
+- 📖 Read the full [README](README.md) for detailed documentation
+- 🧪 Check the [examples directory](examples/) for code samples
+- 🐛 Report issues on [GitHub Issues](https://github.com/Ananyacodes/Security-Operations-Network-Analysis-Response/issues)
+- 💬 Join discussions on [GitHub Discussions](https://github.com/Ananyacodes/Security-Operations-Network-Analysis-Response/discussions)
 
 ---
 
