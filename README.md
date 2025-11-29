@@ -1,20 +1,20 @@
 # SONAR - Digital Forensics & Security Analysis Toolkit
 
-<div align="center">
+<p align="center">
+  <img alt="SONAR Logo" src="https://img.shields.io/badge/SONAR-Forensics-2563eb?style=for-the-badge&logo=shield&logoColor=white" />
+  <br/>
+  <a href="https://python.org"><img alt="Python" src="https://img.shields.io/badge/Python-3.8+-3776AB?logo=python&logoColor=white" /></a>
+  <a href="https://rust-lang.org"><img alt="Rust" src="https://img.shields.io/badge/Rust-1.70+-orange?logo=rust&logoColor=white" /></a>
+  <a href="https://docker.com"><img alt="Docker" src="https://img.shields.io/badge/Docker-Ready-2496ED?logo=docker&logoColor=white" /></a>
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/License-MIT-green" /></a>
+  <a href="tests/"><img alt="Tests" src="https://img.shields.io/badge/Tests-Passing-brightgreen" /></a>
 
-![SONAR Logo](https://img.shields.io/badge/SONAR-Forensics-2563eb?style=for-the-badge&logo=shield&logoColor=white)
+  <p><strong>Professional-grade digital forensics toolkit for cybersecurity professionals, investigators, and researchers</strong></p>
 
-[![Python](https://img.shields.io/badge/Python-3.8+-3776AB?logo=python&logoColor=white)](https://python.org)
-[![Rust](https://img.shields.io/badge/Rust-1.70+-orange?logo=rust&logoColor=white)](https://rust-lang.org)
-[![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?logo=docker&logoColor=white)](https://docker.com)
-[![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
-[![Tests](https://img.shields.io/badge/Tests-Passing-brightgreen)](tests/)
-
-**Professional-grade digital forensics toolkit for cybersecurity professionals, investigators, and researchers**
-
-[Quick Start](#quick-start) • [Documentation](#documentation) • [Features](#features) • [Docker](#docker-deployment) • [Examples](#examples)
-
-</div>
+  <p>
+    <a href="#quick-start">Quick Start</a> • <a href="#documentation">Documentation</a> • <a href="#features">Features</a> • <a href="#docker-deployment">Docker</a> • <a href="#examples">Examples</a>
+  </p>
+</p>
 
 ---
 
