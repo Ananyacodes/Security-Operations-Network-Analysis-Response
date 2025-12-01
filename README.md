@@ -31,6 +31,13 @@
 - **Multi-Format Reports** - JSON, HTML, and PDF outputs for any workflow
 - **Open Source** - MIT licensed, community-driven development
 
+# Demo
+
+
+
+https://github.com/user-attachments/assets/33c86d0e-e7f0-4e7b-9eb5-997cd81cb970
+
+
 # Create virtual environment
 
 # Install
@@ -252,3 +259,4 @@ Security: report vulnerabilities per `SECURITY.md`.
 ---
 
 Built by the SONAR Team — empowering digital forensics professionals with analysis tools.
+
