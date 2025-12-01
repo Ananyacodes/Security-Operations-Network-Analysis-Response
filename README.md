@@ -24,681 +24,231 @@
 
 ### Why SONAR?
 
-- **Battle-Tested Algorithms** - Implements proven forensics techniques from academic research  
-- **Hybrid Performance** - Python ease-of-use + Rust speed (10-100x faster)  
-- **Docker-Ready** - Zero-hassle deployment with containerization  
-- **Production-Ready** - Memory-safe, secure, handles files up to TB scale  
-- **Multi-Format Reports** - JSON, HTML, and PDF outputs for any workflow  
+- **Battle-Tested Algorithms** - Implements proven forensics techniques from academic research
+- **Hybrid Performance** - Python ease-of-use + Rust speed (10-100x faster)
+- **Docker-Ready** - Zero-hassle deployment with containerization
+- **Production-Ready** - Memory-safe, secure, handles files up to TB scale
+- **Multi-Format Reports** - JSON, HTML, and PDF outputs for any workflow
 - **Open Source** - MIT licensed, community-driven development
 
-## Features
-
-<table>
-<tr>
-<td width="50%" valign="top">
-
-### Analysis Capabilities
-- **Steganography Detection**
-  - LSB analysis & extraction
-  - Histogram anomaly detection
-  - Entropy-based detection
-  - Multi-format support (images, audio, video)
-
-- **Deepfake Detection**
-  - Multi-model ensemble approach
-  - Facial manipulation detection
-  - Temporal inconsistency analysis
-  - Confidence scoring system
-
-- **Digital Forensics**
-  - File system artifact extraction
-  - Timeline reconstruction
-  - Magic byte file identification
-  - Hash calculation & verification
-
-</td>
-<td width="50%" valign="top">
-
-### Technical Features
-- **Cryptographic Analysis**
-  - Algorithm detection
-  - Encryption strength assessment
-  - Vulnerability identification
-  - Key recovery attempts
-
-- **Metadata Extraction**
-  - EXIF data (images)
-  - Document properties
-  - Audio/video metadata
-  - Hidden data detection
-
-- **Signal Processing**
-  - Frequency domain analysis
-  - Statistical anomaly detection
-  - Audio/image pattern recognition
-  - SIMD-optimized operations
-
-</td>
-</tr>
-</table>
-
-### Performance & Architecture
-| Feature | Benefit |
-|---------|---------|
-| **Hybrid Architecture** | Python + Rust = Easy development + High performance |
-| **Memory Safe** | Rust prevents buffer overflows and security vulnerabilities |
-| **Scalable Processing** | Handles files from KB to TB with constant memory usage |
-| **Docker Ready** | One-command deployment with zero dependency issues |
-| **Multi-Format Output** | JSON (automation), HTML (viewing), PDF (reporting) |
-
-## Quick Start
-
-### Prerequisites
-- **Docker** (recommended) OR
-- **Python 3.8+** and **Rust 1.70+** (for source installation)
-
-### Installation Options
-
-<details>
-<summary><b>Option 1: Docker (Recommended - Fastest)</b></summary>
-
-```bash
-# Clone repository
-git clone https://github.com/Ananyacodes/Security-Operations-Network-Analysis-Response.git
-cd Security-Operations-Network-Analysis-Response/sonar
-
-# Build and run
-docker-compose build
-docker-compose run sonar analyze /evidence/suspicious_file.jpg
-
-# That's it!
-```
-
-**Advantages:** No dependency management, consistent environment, production-ready
-</details>
-
-<details>
-<summary><b>Option 2: pip Install (Simple)</b></summary>
-
-```bash
-# Install from source
-git clone https://github.com/Ananyacodes/Security-Operations-Network-Analysis-Response.git
-cd Security-Operations-Network-Analysis-Response/sonar
-pip install -e .
-
-# Run analysis
-sonar analyze suspicious_file.jpg
-```
-
-**Advantages:** Quick setup, Python ecosystem integration
-</details>
-
-<details>
-<summary><b>Option 3: Full Build (Maximum Performance)</b></summary>
-
-```bash
-# Clone and setup
-git clone https://github.com/Ananyacodes/Security-Operations-Network-Analysis-Response.git
-cd Security-Operations-Network-Analysis-Response/sonar
-
 # Create virtual environment
-python -m venv venv
-source venv/bin/activate  # Linux/Mac
-# or: venv\Scripts\activate  # Windows
-
-# Install dependencies
-pip install -r requirements.txt
-
-# Build Rust components
-cd engine_rust
-cargo build --release
-cd ..
 
 # Install
-pip install -e .
-```
-
-**Advantages:** Maximum performance, full control, development-ready
-</details>
-
-### Your First Analysis (30 seconds)
-
-```bash
-# Using Docker
-docker-compose run sonar analyze /evidence/image.png --format html
-
-# Using CLI
-sonar analyze image.png --mode stego --format html
-
-# Using Python
-python -c "from core_python import SteganographyDetector; print(SteganographyDetector().analyze('image.png'))"
-```
-
-**New to SONAR?** Check out our [Quick Start Guide](QUICKSTART.md) for detailed walkthroughs!
-
-## Docker Deployment
-
-### Quick Commands
-
-```bash
-# Build image
-docker-compose build
-
-# Analyze single file
-docker-compose run sonar analyze /evidence/file.jpg
-
-# Batch process directory
-docker-compose run sonar analyze /evidence/ --output /app/reports
-
-# Generate HTML report
-docker-compose run sonar analyze /evidence/image.png --format html
-
-# Interactive shell
-docker-compose run sonar /bin/bash
-```
 
 ### Directory Structure
 
-```
-your-project/
-├── evidence/          # Place suspicious files here (read-only)
-├── reports/           # Generated analysis reports
-├── uploads/           # Temporary upload storage
-└── docker-compose.yml # Docker configuration
-```
-
-### Advanced Docker Usage
-
-```bash
-# Custom resource limits
-docker-compose run --memory="8g" --cpus="4" sonar analyze /evidence/large.bin
-
-# Custom environment variables
 docker-compose run -e SONAR_LOG_LEVEL=DEBUG sonar analyze /evidence/file.jpg
-
-# Mount external evidence directory
-docker run -v /mnt/evidence:/evidence:ro \
-           -v ./reports:/app/reports \
-           sonar-forensics:latest analyze /evidence/file.jpg
-```
+sonar-forensics:latest analyze /evidence/file.jpg
 
 ## Command Line Interface
 
-### Basic Commands
-
-```bash
-# Analyze single file
-sonar analyze suspicious_file.jpg
-
-# Specify analysis mode
-sonar analyze file.mp3 --mode stego          # Steganography only
-sonar analyze video.mp4 --mode deepfake      # Deepfake detection
-sonar analyze file.bin --mode full           # Complete analysis
-
-# Choose output format
-sonar analyze file.jpg --format json         # Machine-readable
-sonar analyze file.jpg --format html         # Human-readable  
-sonar analyze file.jpg --format pdf          # Printable report
-
-# Batch processing
 sonar analyze ./evidence_folder/ --output ./my_reports/
-```
 
 ### Advanced Options
 
-```bash
 # Verbose output with debugging
-sonar analyze file.jpg --verbose --log-level DEBUG
-
-# Custom confidence threshold
-sonar analyze file.jpg --threshold 0.85
-
-# Specify output directory
-sonar analyze file.jpg --output /path/to/reports/
-
-# Multiple analysis modes
-sonar analyze file.jpg --mode full --format html --verbose
-```
-
-## Python API
-
-### Quick Examples
-
-```python
-# Steganography Detection
-from core_python import SteganographyDetector
-
-detector = SteganographyDetector()
-result = detector.analyze("suspicious_image.jpg")
-
-print(f"Confidence: {result['confidence_score']:.1%}")
-print(f"Suspicious: {result['confidence_score'] > 0.7}")
-
-if result['suspicious_indicators']:
-    for indicator in result['suspicious_indicators']:
-        print(f"  WARNING: {indicator}")
-```
-
-```python
-# Deepfake Detection
-from core_python import DeepfakeDetector
-
-detector = DeepfakeDetector()
-result = detector.analyze("video.mp4")
-
-print(f"Deepfake Probability: {result['deepfake_probability']:.1%}")
-print(f"Confidence: {result['confidence_score']:.1%}")
-```
-
-```python
-# Comprehensive Analysis with Report
-from core_python import SteganographyDetector, DeepfakeDetector
-from core_python.reporting import ReportGenerator
-
-# Run multiple analyses
-stego_results = SteganographyDetector().analyze("file.jpg")
-deepfake_results = DeepfakeDetector().analyze("file.jpg")
-
-# Generate professional report
-report_gen = ReportGenerator()
-report_path = report_gen.generate(
-    {
-        "steganography": stego_results,
-        "deepfake": deepfake_results
-    },
-    output_dir="./reports",
-    format="html"
-)
-
-print(f" Report: {report_path}")
-```
-
-### High-Performance Rust Engine
-
-```python
-from bindings import rust_engine, analyze_file_forensics, analyze_crypto_data
-
-# Check if Rust engine is available
-if rust_engine.initialized:
-    print(" Using high-performance Rust engine")
-    
-    # Forensics analysis (10-100x faster than Python)
-    result = analyze_file_forensics("evidence.bin")
-    print(f"Artifacts found: {len(result['artifacts'])}")
-    
-    # Cryptographic analysis
-    with open("encrypted.bin", "rb") as f:
-        crypto_result = analyze_crypto_data(f.read())
-    print(f"Algorithm: {crypto_result['algorithm_detected']}")
-else:
-    print("️  Using Python fallback mode")
-```
-
-## ️ Architecture
-
-### Technology Stack
-
-```mermaid
-graph TB
-    A[CLI Interface] --> B[Python Core]
-    B --> C[Rust Engine]
-    B --> D[Report Generator]
-    C --> E[Forensics Module]
-    C --> F[Crypto Module]
-    C --> G[DSP Module]
-    C --> H[Metadata Module]
-    D --> I[JSON]
-    D --> J[HTML]
-    D --> K[PDF]
-```
-
-### Project Structure
-
-```
-sonar/
-├──  core_python/          # Python analysis modules
-│   ├── cli.py               # Command-line interface
-│   ├── stego_detect.py      # Steganography detection
-│   ├── deepfake_check.py    # Deepfake analysis
-│   └── reporting.py         # Multi-format reports
-│
-├──  engine_rust/          # High-performance Rust engine
-│   └── src/
-│       ├── forensics.rs     # Digital forensics
-│       ├── crypto.rs        # Cryptographic analysis
-│       ├── dsp.rs           # Signal processing
-│       ├── metadata.rs      # Metadata extraction
-│       └── sandbox.rs       # Malware sandbox
-│
-├──  bindings/             # Python ↔ Rust bridge
-│   ├── __init__.py          # Binding interface
-│   └── sonar_rust.pyi       # Type hints
-│
-├──  tests/                # Comprehensive test suite
-│   ├── test_forensics.py
-│   └── test_stego.py
-│
-├──  Docker files
-│   ├── Dockerfile
-│   ├── docker-compose.yml
-│   └── .dockerignore
-│
-└──  Configuration
-    ├── requirements.txt     # Python dependencies
-    ├── setup.py            # Package configuration
-    ├── pyproject.toml      # Modern Python packaging
-    └── Cargo.toml          # Rust dependencies
-```
-
-### Why Hybrid Architecture?
-
-| Component | Language | Reason |
-|-----------|----------|--------|
-| CLI & Business Logic | Python | Rapid development, rich ecosystem |
-| DSP & Crypto | Rust | 10-100x faster, SIMD optimization |
-| File I/O | Rust | Memory safety, zero-copy operations |
-| Report Generation | Python | Easy templating, library support |
-| Bindings | PyO3 | Seamless Python ↔ Rust integration |
-
-## � Documentation
-
-### Quick Links
-- **[Quick Start Guide](QUICKSTART.md)** - Get started in 5 minutes
-- **[API Documentation](docs/API.md)** - Complete API reference
-- **[Docker Guide](docs/DOCKER.md)** - Docker deployment details
-- **[Examples](examples/)** - Real-world usage examples
-- **[Contributing](CONTRIBUTING.md)** - How to contribute
-- **[Changelog](CHANGELOG.md)** - Version history
-
-### Understanding Results
-
-#### Confidence Scores
-| Score Range | Interpretation | Action |
-|------------|----------------|---------|
-| 0.0 - 0.3 | Low suspicion | File likely clean |
-| 0.3 - 0.6 | Medium suspicion | Investigate further |
-| 0.6 - 0.85 | High suspicion | Likely contains hidden data |
-| 0.85 - 1.0 | Very high | Almost certainly compromised |
-
-#### Common Indicators
-- **High Entropy (> 7.9)**: Suggests encrypted or compressed data
-- **LSB Manipulation**: Indicates steganography in images/audio
-- **Metadata Anomalies**: Suspicious file timestamps or properties
-- **Statistical Anomalies**: Unusual byte distribution patterns
-- **Histogram Irregularities**: Non-natural frequency distributions
-
-### Report Formats
-
-**JSON** - Machine-readable, perfect for automation
-```json
-{
-  "file_path": "image.jpg",
-  "confidence_score": 0.85,
-  "suspicious_indicators": ["High entropy", "LSB manipulation"],
-  "analysis_timestamp": "2025-10-19T10:30:00Z"
-}
-```
-
-**HTML** - Human-readable with visualizations
-- Color-coded risk levels
-- Interactive charts and graphs
-- Detailed technical analysis
-- Executive summary
-
-**PDF** - Professional reports for documentation
-- Print-ready format
-- Official letterhead support
-- Archival quality
-- Legal compliance ready
-
-##  Testing
-
-### Quick Test Commands
-
-```bash
-# Run all tests
-pytest
-
-# Run with coverage report
-pytest --cov=core_python --cov=bindings --cov-report=html
-
-# Run specific test categories
-pytest -m "not slow"              # Skip slow tests
-pytest -m "unit"                  # Unit tests only
-pytest -k "stego"                 # Steganography tests only
-
-# Run with verbose output
-pytest -v tests/test_forensics.py
-```
-
-### Docker Testing
-
-```bash
-# Run tests in Docker container
-docker-compose run sonar pytest
-
-# With coverage
-docker-compose run sonar pytest --cov
-```
-
-### Test Structure
-
-- `tests/test_forensics.py` - Digital forensics functionality
-- `tests/test_stego.py` - Steganography detection
-- `tests/test_crypto.py` - Cryptographic analysis  
-- `tests/test_integration.py` - End-to-end workflows
-
-##  Examples
-
-### Use Case 1: Detect Hidden Data in Images
-
-```bash
-# CLI
-sonar analyze suspicious_photo.png --mode stego --format html
-```
-
-```python
-# Python API
-from core_python.stego_detect import SteganographyDetector
-
-detector = SteganographyDetector()
-result = detector.analyze("suspicious_photo.png")
-
-if result['confidence_score'] > 0.7:
-    print("️  HIGH SUSPICION: Hidden data likely present")
-    print(f"Entropy: {result['entropy']:.3f}")
-    print(f"LSB Analysis: {result['lsb_analysis']['suspicious']}")
-else:
-    print(" File appears clean")
-```
-
-### Use Case 2: Verify Video Authenticity
-
-```bash
-# Docker
-docker-compose run sonar analyze /evidence/interview.mp4 --mode deepfake
-```
-
-```python
-# Python API
-from core_python.deepfake_check import DeepfakeDetector
-
-detector = DeepfakeDetector()
-result = detector.analyze("interview.mp4")
-
-print(f"Deepfake Probability: {result['deepfake_probability']:.1%}")
-print(f"Face Manipulation Score: {result['face_xray_score']:.1%}")
-print(f"Temporal Consistency: {result['dfd_score']:.1%}")
-```
-
-### Use Case 3: Batch Process Evidence
-
-```bash
-# Process entire evidence directory
-docker-compose run sonar analyze /evidence/ --output /app/reports --format json
-
-# Or with CLI
-sonar analyze ./evidence_folder/ --mode full --format html --verbose
-```
-
-### Use Case 4: Forensic Metadata Extraction
-
-```python
-from bindings import extract_metadata
-import json
-
-# Extract comprehensive metadata
-metadata = extract_metadata("document.pdf")
-
-# Check for tampering indicators
-if metadata['anomalies']:
-    print("️  Anomalies detected:")
-    for anomaly in metadata['anomalies']:
-        print(f"  - {anomaly}")
-
-# Extract hidden information
-if metadata['document_properties']['hidden_text']:
-    print("Hidden text found:")
-    print(metadata['document_properties']['hidden_text'])
-
-# Export full report
-with open("metadata_report.json", "w") as f:
-    json.dump(metadata, f, indent=2)
-```
-
-### Use Case 5: Cryptographic Analysis
-
-```python
-from bindings import analyze_crypto_data
-
-# Analyze potentially encrypted file
-with open("suspicious.bin", "rb") as f:
-    data = f.read()
-
-result = analyze_crypto_data(data)
-
-print(f"Entropy Score: {result['entropy_score']:.3f}")
-print(f"Detected Algorithm: {result['algorithm_detected']}")
-print(f"Estimated Key Strength: {result['key_strength']} bits")
-
-if result['vulnerabilities']:
-    print("️  Vulnerabilities found:")
-    for vuln in result['vulnerabilities']:
-        print(f"  - {vuln}")
-```
-
-## ️ Development
-
-### Setting Up Development Environment
-
-```bash
-# 1. Clone and navigate
-git clone https://github.com/Ananyacodes/Security-Operations-Network-Analysis-Response.git
-cd Security-Operations-Network-Analysis-Response/sonar
-
-# 2. Create virtual environment
-python -m venv venv
-source venv/bin/activate  # Linux/Mac
-# venv\Scripts\activate   # Windows
-
-# 3. Install development dependencies
-pip install -e ".[dev]"
-
-# 4. Install pre-commit hooks
-pre-commit install
-
-# 5. Build Rust components
-cd engine_rust
-cargo build --release
-cd ..
-```
 
 ### Code Quality Tools
 
-```bash
-# Format Python code
-black core_python tests
-isort core_python tests
+# SONAR — Digital Forensics & Security Analysis Toolkit
 
-# Lint Python code
-flake8 core_python tests
-mypy core_python
+![SONAR](https://img.shields.io/badge/SONAR-Forensics-2563eb?style=for-the-badge&logo=shield&logoColor=white)
 
-# Format Rust code
-cd engine_rust
-cargo fmt
-cargo clippy --all-targets --all-features
+SONAR (Security Operations Network Analysis & Response) is an open-source digital forensics toolkit combining Python's ergonomics with Rust's performance. SONAR helps investigators detect hidden threats, analyze suspicious files, and produce professional reports for automation or human review.
+
+--
+
+Table of Contents
+
+- Overview
+- Why build SONAR?
+- Features
+- Quick start
+- Docker deployment
+- CLI & API
+- Architecture
+- Testing
+- Development & Contributing
+- License & Legal
+
+--
+
+## Overview
+
+SONAR provides a unified interface for steganography detection, deepfake analysis, network forensics, and cryptographic inspection. The project is designed for real-world investigations and automation in SOC and incident response workflows.
+
+## Why build SONAR?
+
+- **The Problem**: Forensics tools are often fragmented, expensive, or difficult to automate.
+- **The Solution**: SONAR provides a single, extensible toolkit with a Python CLI/API and an optional Rust engine for performance-critical modules.
+
+Benefits:
+
+- Unified CLI and Python API for integration and automation.
+- Rust-powered engines for DSP, crypto, and large-file processing.
+- JSON output for CI/CD; HTML/PDF for investigators and reports.
+- Modular architecture — install only what you need.
+
+## Target Users
+
+- Incident responders and SOC teams
+- Digital forensics investigators
+- Security researchers and educators
+- Automation engineers integrating forensics into pipelines
+
+## Features
+
+- Steganography detection: LSB analysis, histogram anomalies, entropy checks, multi-format support.
+- Deepfake detection: multi-model ensemble, facial/tamporal inconsistency checks, confidence scoring.
+- Digital forensics: file artifact extraction, timeline reconstruction, magic-byte identification, hashing.
+- Cryptographic analysis: algorithm detection, entropy/key-strength estimation, vulnerability hints.
+- Metadata extraction: EXIF, document properties, audio/video metadata, hidden-data discovery.
+- Signal processing: frequency-domain analysis, statistical anomaly detection, SIMD optimizations in Rust.
+
+## Quick start (summary)
+
+Prerequisites: Docker (recommended) or Python 3.8+ and Rust 1.70+ for source builds.
+
+1. Docker (recommended — fastest)
+
+```powershell
+git clone https://github.com/Ananyacodes/Security-Operations-Network-Analysis-Response.git
+cd Security-Operations-Network-Analysis-Response
+docker-compose build
+docker-compose run --rm sonar analyze /evidence/suspicious_file.jpg --format json
 ```
 
-### Development Workflow
+2. pip install (simple)
 
-1. **Create feature branch**: `git checkout -b feature/your-feature`
-2. **Make changes**: Edit code, add tests
-3. **Run tests**: `pytest` and `cargo test`
-4. **Format code**: `black .` and `cargo fmt`
-5. **Commit**: `git commit -m "feat: your feature"`
-6. **Push & PR**: Open pull request
+```powershell
+git clone https://github.com/Ananyacodes/Security-Operations-Network-Analysis-Response.git
+cd Security-Operations-Network-Analysis-Response
+pip install -e .
+sonar analyze suspicious_file.jpg --format html
+```
 
-### Adding New Analysis Modules
+3. Full build (dev + max performance)
 
-1. Create Python module in `core_python/your_module.py`
-2. Add Rust implementation in `engine_rust/src/your_module.rs`
-3. Update bindings in `bindings/__init__.py`
-4. Add tests in `tests/test_your_module.py`
-5. Update documentation
+```powershell
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+cd engine_rust && cargo build --release && cd ..
+pip install -e .
+```
 
-##  Contributing
+## Docker deployment (summary)
 
-We welcome contributions! Please see our [Contributing Guide](CONTRIBUTING.md) for details.
+- Build and analyze:
 
-### Ways to Contribute
--  **Bug Reports**: Report issues or unexpected behavior
--  **Feature Requests**: Suggest new analysis capabilities
--  **Documentation**: Improve guides and API documentation
--  **Testing**: Add test cases and improve coverage
--  **Code**: Implement new features or fix bugs
+```powershell
+docker-compose build
+docker-compose run --rm sonar analyze /evidence/ --output /app/reports --format json
+```
 
-### Development Process
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Make your changes
-4. Add tests for new functionality
-5. Ensure all tests pass
-6. Commit your changes (`git commit -m 'Add amazing feature'`)
-7. Push to the branch (`git push origin feature/amazing-feature`)
-8. Open a Pull Request
+- Advanced: set `--memory` / `--cpus` in `docker-compose` or pass `-e SONAR_LOG_LEVEL=DEBUG` to run for debugging.
 
-##  License
+## Command-line interface (summary)
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+- Analyze file or directory: `sonar analyze <path>`
+- Modes: `--mode stego|deepfake|full`
+- Output formats: `--format json|html|pdf`
+- Batch processing: provide a directory path and `--output` to collect reports.
+- Useful flags: `--verbose`, `--threshold <float>`, `--output <dir>`
 
-##  Acknowledgments
+Examples:
 
-- **Digital Forensics Community**: For tools, techniques, and knowledge sharing
-- **Rust Community**: For performance and safety innovations
-- **Python Ecosystem**: For the rich scientific and data analysis libraries
-- **Open Source Contributors**: For making this project possible
+```powershell
+sonar analyze evidence/image.png --mode stego --format html
+sonar analyze evidence/ --mode full --format json --output reports/
+```
 
-##  Support
+## Python API (summary)
 
-- **Documentation**: [https://sonar-forensics.readthedocs.io/](https://sonar-forensics.readthedocs.io/)
-- **Issues**: [GitHub Issues](https://github.com/your-org/sonar/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/your-org/sonar/discussions)
-- **Email**: team@sonar-forensics.org
+Example: steganography detection
+
+```python
+from core_python import SteganographyDetector
+det = SteganographyDetector()
+res = det.analyze('image.png')
+print(res['confidence_score'])
+```
+
+Rust engine usage (if available):
+
+```python
+from bindings import rust_engine
+if rust_engine.initialized:
+    # high-performance analysis
+    pass
+```
+
+## Architecture
+
+- Python core: CLI, orchestration, reporting templates
+- Rust engine: DSP, crypto, forensics primitives (exposed via bindings)
+- Bindings: PyO3 bridge connecting Python ↔ Rust implementations
+- Output: JSON (automation), HTML (interactive), PDF (print/legal)
+
+Project layout (high level):
+
+```
+core_python/   # CLI and Python detectors
+bindings/      # PyO3 bindings and stubs
+engine_rust/   # Rust modules (crypto, dsp, forensics)
+tests/         # unit and integration tests
+```
+
+## Confidence scores — interpretation
+
+- 0.0–0.3: Low suspicion — file likely clean
+- 0.3–0.6: Medium suspicion — investigate further
+- 0.6–0.85: High suspicion — likely contains hidden data
+- 0.85–1.0: Very high — likely compromised
+
+Common indicators: high entropy, LSB changes, metadata anomalies, statistical or histogram irregularities.
+
+## Report formats
+
+- JSON: machine-readable, CI/CD friendly
+- HTML: human-readable with charts and visualizations
+- PDF: print-ready, suitable for documentation and legal use
+
+## Testing
+
+Run tests locally or inside Docker:
+
+```powershell
+pytest
+pytest --cov=core_python --cov=bindings --cov-report=html
+docker-compose run --rm sonar pytest
+```
+
+## Development
+
+1. Create a virtualenv and install dev deps: `pip install -e .[dev]`
+2. Build Rust: `cd engine_rust && cargo build --release`
+3. Format and lint: `black . && cargo fmt && flake8 && cargo clippy`
+4. Add tests for new features and run `pytest`.
+
+Contributing: see `CONTRIBUTING.md` — fork, feature branch, add tests, open PR.
+
+## Examples
+
+- Detect hidden data in images: `sonar analyze photo.png --mode stego --format html`
+- Verify video authenticity: `sonar analyze interview.mp4 --mode deepfake --format json`
+- Batch process evidence: `sonar analyze /evidence/ --output reports/ --format json`
+
+## License
+
+MIT. See `LICENSE` for details.
+
+## Legal & Security
+
+Legal notice: for legitimate forensics, research, and educational use only. Users must comply with applicable laws.
+
+Security: report vulnerabilities per `SECURITY.md`.
 
 ---
 
-**️ Legal Notice**: This tool is intended for legitimate digital forensics, security research, and educational purposes only. Users are responsible for ensuring compliance with applicable laws and regulations in their jurisdiction.
-
-** Security**: If you discover a security vulnerability, please report it responsibly through our security disclosure process outlined in [SECURITY.md](SECURITY.md).
-
----
-
-<p align="center">
-  <strong>Built with ️ by the SONAR Team</strong><br>
-  Empowering digital forensics professionals with cutting-edge analysis tools
-</p>#   S e c u r i t y - O p e r a t i o n s - N e t w o r k - A n a l y s i s - R e s p o n s e 
- 
- #   S e c u r i t y - O p e r a t i o n s - N e t w o r k - A n a l y s i s - R e s p o n s e 
- 
- 
+Built by the SONAR Team — empowering digital forensics professionals with analysis tools.
